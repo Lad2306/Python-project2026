@@ -1,151 +1,27 @@
-{% comment %} {% load static %}
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Flipkart Clone</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body>
+{% extends 'base.html' %}
 
-<!-- Navbar -->
-<nav class="navbar">
-    <div class="logo">FlipkartClone</div>
-    <div class="nav-links">
-        <a href="#">Home</a>
-        <a href="{% url 'mobiles' %}">Mobiles</a>
-        <a href="#">Laptops</a>
-        <a href="{% url 'cart' %}">Cart</a>
-        <a href="#">Login</a>
-    </div>
-</nav>
+{% block content %}
 
-<!-- Hero Section -->
-<section class="hero">
-    <h1>Big Sale is Live 🔥</h1>
-    <p>Up to 50% off on Laptops & Electronics</p>
-</section>
-
-<!-- Products Section -->
-<section class="products">
-
-    {% for product in products %}
-    <div class="card">
-        <img src="{{ product.image.url }}" alt="{{ product.name }}">
-        <h3>{{ product.name }}</h3>
-        <p class="price">₹{{ product.price }}</p>
-        <a href="/product/{{ product.id }}/" class="btn">View Details</a>
-        <a href="/add/{{ product.id }}/" class="btn cart-btn">Add to Cart</a>
-    </div>
-    {% endfor %}
-
-</section>
-
-</body>
-</html> {% endcomment %}
-
-{% load static %}
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Flipkart Clone</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body>
-
-<!-- NAVBAR -->
-<div class="navbar">
-
-    <div class="logo">Flipkart</div>
-
-    <div class="search">
-        <input type="text" placeholder="Search for Products, Brands and More">
-    </div>
-
-    <div class="nav-right">
-
-        <!-- Login Dropdown -->
-        <div class="dropdown">
-            <button class="dropbtn">Login</button>
-            <div class="dropdown-content">
-                <a href="#">My Profile</a>
-                <a href="#">Orders</a>
-                <a href="#">Wishlist</a>
-                <a href="#">Logout</a>
-            </div>
-        </div>
-
-        <!-- Cart -->
-        <div class="cart">
-            🛒 Cart 
-            <span class="cart-count">
-                {{ request.user.cart_set.count|default:0 }}
-            </span>
-        </div>
-
-    </div>
-
-</div>
-
-<!-- MEGA MENU -->
-<div class="mega-menu">
-    <div class="menu-item">Mobiles</div>
-    <div class="menu-item">Fashion</div>
-    <div class="menu-item">Electronics</div>
-    <div class="menu-item">Home</div>
-    <div class="menu-item">Beauty</div>
-    <div class="menu-item">Appliances</div>
-</div>
-
-<!-- CATEGORY ICONS -->
-<div class="category-icons">
-    <div class="cat">
-        <img src="{% static 'images/mobile.png' %}">
-        <p>Mobiles</p>
-    </div>
-    <div class="cat">
-        <img src="{% static 'images/laptop.png' %}">
-        <p>Laptops</p>
-    </div>
-    <div class="cat">
-        <img src="{% static 'images/fashion.png' %}">
-        <p>Fashion</p>
-    </div>
-    <div class="cat">
-        <img src="{% static 'images/tv.png' %}">
-        <p>Electronics</p>
-    </div>
-</div>
-
-<!-- BANNER SLIDER -->
-<div class="slider">
-    <img class="slide active" src="{% static 'images/banner1.jpg' %}">
-    <img class="slide" src="{% static 'images/banner2.jpg' %}">
-    <img class="slide" src="{% static 'images/banner3.jpg' %}">
-</div>
-
-<!-- PRODUCTS -->
 <div class="products">
     {% for product in products %}
     <div class="card">
         <img src="{{ product.image.url }}">
         <h4>{{ product.name }}</h4>
         <p>₹{{ product.price }}</p>
+
         <a href="{% url 'detail' product.id %}">View</a>
+        
+        {% if user.is_authenticated %}
+            <a href="{% url 'add_to_cart' product.id %}" class="add-btn">
+                Add to Cart
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}" class="add-btn">
+                Login to Add
+            </a>
+        {% endif %}
     </div>
     {% endfor %}
 </div>
 
-<script>
-let slides = document.querySelectorAll(".slide");
-let index = 0;
-
-setInterval(() => {
-    slides[index].classList.remove("active");
-    index = (index + 1) % slides.length;
-    slides[index].classList.add("active");
-}, 3000);
-</script>
-
-</body>
-</html>
+{% endblock %}

@@ -1,39 +1,19 @@
-{% load static %}
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Mobiles - Flipkart Clone</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body>
+{% extends 'base.html' %}
+{% block content %}
 
-<nav class="navbar">
-    <div class="logo">FlipkartClone</div>
-    <div class="nav-links">
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'mobiles' %}">Mobiles</a>
-        <a href="{% url 'cart' %}">Cart</a>
-    </div>
-</nav>
+<h2 style="padding:20px;">Mobiles</h2>
 
-<section class="hero">
-    <h1>Latest Mobiles 📱</h1>
-    <p>Best deals on smartphones</p>
-</section>
-
-<section class="products">
+<div class="products">
     {% for product in products %}
     <div class="card">
         <img src="{{ product.image.url }}">
-        <h3>{{ product.name }}</h3>
-        <p class="price">₹{{ product.price }}</p>
-        <a href="/product/{{ product.id }}/" class="btn">View</a>
-        <a href="/add/{{ product.id }}/" class="btn cart-btn">Add to Cart</a>
+        <h4>{{ product.name }}</h4>
+        <p>₹{{ product.price }}</p>
+        <a href="{% url 'detail' product.id %}">View</a>
     </div>
     {% empty %}
-        <h2>No Mobiles Available</h2>
+    <p style="padding:20px;">No mobiles available.</p>
     {% endfor %}
-</section>
+</div>
 
-</body>
-</html>
+{% endblock %}
